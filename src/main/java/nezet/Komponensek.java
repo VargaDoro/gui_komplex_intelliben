@@ -8,6 +8,7 @@ public class Komponensek extends JFrame {
     private JTextField txtSzoveg;
     private JComboBox<String> cmbElemek;
     private JList<String> ltElemek;
+    private DefaultListModel<String> dlm;
 
     public Komponensek(){
         setTitle("Komponensek");
@@ -32,15 +33,44 @@ public class Komponensek extends JFrame {
         cmbElemek.setSelectedIndex(-1);
         add(pnlBal, BorderLayout.WEST);
         add(btnMozgat, BorderLayout.EAST);
-        add(ltElemek, BorderLayout.CENTER);
+        add(new JScrollPane(ltElemek), BorderLayout.CENTER);
+
+        //uj item hozzaadasa
+        btnFelvesz.addActionListener((e)->{
+            onFelvesz();
+        });
+        btnMozgat.addActionListener((e)->{
+            onMozgat();
+        });
     }
 
     private void ini() {
-        btnFelvesz = new JButton("Másol");
+        btnFelvesz = new JButton("Felvesz");
         btnMozgat = new JButton("Mozgat");
         txtSzoveg = new JTextField(15);
         cmbElemek = new JComboBox<>(new String[]{"elem 1", "elem 2", "elem 3"});
-        
-        ltElemek = new JList<>();
+
+        dlm = new DefaultListModel<>();
+        ltElemek = new JList<>(dlm);
+    }
+
+    private void onFelvesz() {
+        String s = txtSzoveg.getText();
+        if (s.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "IRJ VMIT!!!");
+        }else {
+            cmbElemek.addItem(s);
+            txtSzoveg.setText("");
+        }
+    }
+
+    private void onMozgat() {
+        String s = (String)cmbElemek.getSelectedItem();
+        if (cmbElemek.getSelectedIndex()  > -1) {
+            dlm.addElement(s);
+            cmbElemek.removeItem(s);
+        }else {
+            JOptionPane.showMessageDialog(this, "nincs kiválasztva elem!!!");
+        }
     }
 }
